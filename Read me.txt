@@ -1,0 +1,10 @@
+Between the Lines
+
+Extract the ZIP on the other computer. Open "Between the Lines - Portable.html"
+in a browser to use the site, or open that same file in a text editor to edit it.
+Save as UTF-8 with the .html extension and refresh the browser to see changes.
+You can also open the extracted file in Codex and describe your edits.
+
+The site and catalog are in the HTML. Some book covers and external links
+require internet access. Personal reviews are stored in the browser where
+they were written and do not travel with the file.
