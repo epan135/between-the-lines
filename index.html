@@ -466,6 +466,18 @@ section.content > h1 { color: #703d86; }
 .goodreads-rating-link::before { content: "\2605" / ""; margin-right: .35em; }
 
 .book-rating { display:inline-flex; align-items:center; gap:6px; margin-block:4px; color:var(--ink); font-size:13px; font-weight:650; }
+
+article > .book-rating {
+  display:flex;
+  width:fit-content;
+  margin:8px 0;
+  line-height:1.4;
+}
+article > .book-rating + small, article > .book-rating + .genre-author {
+  display:block;
+  margin:0 0 8px;
+  line-height:1.45;
+}
 .rating-stars { display:inline-flex; gap:1px; }
 .rating-star, .rating-star svg { display:block; width:14px; height:14px; }
 .rating-star path { stroke-width:1.35; stroke-linejoin:round; }
