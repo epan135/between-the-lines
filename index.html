@@ -925,6 +925,17 @@ const questions=[
 ["What is your biggest flaw?","I get lost in my own head too often.","I feel things way too deeply.","I set my expectations way too high.","I burn out fast from moving too quickly.","I keep my walls up and hide my true feelings."],
 ["What gift would you want to possess?","The power to paint new realities into existence.","The power to always know the right path forward.","The power to heal hearts and read emotions.","The power to spark massive, sudden changes.","The power to vanish completely into the dark."],
 ["How do you want people to remember you?","As a magical dreamer who saw beauty everywhere.","As a shining star who reached for the impossible.","As a gentle soul who brought comfort and truth.","As a wild force of energy who changed the game.","As a powerful mystery nobody could ever fully solve."]];
+const profiles=[["The Dreamer","You’ll pause halfway through a chapter to imagine what lies beyond the edge of the map. By the last page, you’ve probably given a minor character a whole life of their own.","Whimsical fantasy, magical realism and retellings that let the villain tell the story.","You ask the “what if” question that gets everyone inventing alternate endings.","Pick a book with a map. Choose a place the characters never visit and write a postcard from there."],["The Guiding Star","You love watching someone grow into a role they once thought was impossible. You notice the small decisions that make a heroic ending feel earned, especially the ones that cost something.","Epic quests, sports rivalries and coming-of-age stories about chasing a big dream.","You spot the moment a character becomes a leader and ask whether everyone would follow them.","Read about a hero whose goal changes. Bookmark the scene where you first wanted them to change course."],["The Moonkeeper","A half-finished sentence can stay with you longer than a plot twist. You pick up on the little things people do for each other, like saving a seat after an argument.","Novels in verse, slow-burn romance and intimate stories about friendship and family.","You give the quietest character a voice by pointing out what they left unsaid.","Find a scene where two people remember the same event differently. Write one line each wishes the other understood."],["The Spark","You’re happiest when a chapter ends with a decision that changes everything. You’ll say “one more page” and suddenly it’s midnight, the rebellion has started and you need to tell someone.","High-stakes heists, survival adventures and dystopian stories with impossible choices.","You bring the big debate to the group. Would anyone else have taken that risk?","Try a fast-paced book in a genre you usually skip. Bring the group the chapter ending that made you keep reading."],["The Strategist","You remember who had the spare key and who changed the subject. Even when you guess the ending, you enjoy going back to see how the author hid the truth in plain sight.","Locked-room mysteries, psychological thrillers and stories with unreliable narrators.","You connect clues across chapters and give everyone a reason to reconsider their favorite suspect.","Halfway through a mystery, write down your theory and three clues. After the reveal, see which clue fooled you most."]];
+function detail(winner,scores,top){
+ const [role,portrait,books,club,challenge]=profiles[winner];
+ return `<section class="portrait"><strong>${role}</strong>
+ <p>You belong to the house of ${traits[winner]}.</p>
+ <p>${portrait}</p>
+ <h3>On your bookshelf</h3><p>${books}</p>
+ <h3>At book club</h3><p>${club}</p>
+ <aside><h3>✧ Your reading challenge</h3>${challenge}</aside>
+ <small>${scores[winner]} of 8 answers matched ${names[winner]}.${top.length>1?' You chose your house after a tie.':''}</small></section>`;
+}
 const names=['Nebula','Astra','Luna','Nova','Eclipse'];
 const traits=['imagination, color, and creative chaos','ambition, guidance, and high-reaching dreams','intuition, deep emotion, and quiet reflection','sudden brilliance, high energy, and bold transformation','strategy, mystery, and hidden power'];
 const box=document.createElement('dialog');
@@ -932,6 +943,13 @@ box.id='house-quiz';
 box.setAttribute('aria-labelledby','house-title');
 document.body.insertAdjacentHTML('beforeend',`<style>
 #house-quiz{width:min(570px,94vw);max-height:90dvh;box-sizing:border-box;border:1px solid #dfbdd7;border-radius:24px;background:linear-gradient(145deg,#f9eaf6,#fffefa 70%);color:var(--ink);padding:clamp(16px,4vw,32px)}
+
+#house-quiz .portrait{line-height:1.55}
+#house-quiz .portrait strong{color:var(--berry);letter-spacing:.09em;text-transform:uppercase;font-size:.85rem}
+#house-quiz .portrait h3{font:700 1.3rem var(--display);margin:18px 0 4px;color:var(--berry)}
+#house-quiz .portrait p{margin:5px 0 12px;font-size:1rem;line-height:1.55}
+#house-quiz .portrait aside{background:#f5e7f4;padding:14px 18px;border-radius:16px;margin:16px 0}
+#house-quiz .portrait aside h3{margin-top:0}
 #house-quiz::backdrop{background:#25152b99}
 #house-quiz h2{font:700 clamp(24px,5vw,34px)/1.12 var(--display);margin:18px 0;outline:none}
 #house-quiz button{cursor:pointer;font:inherit;color:var(--berry);border:0;background:transparent;padding:10px}
@@ -961,7 +979,7 @@ function render(winner){
  box.innerHTML=`<form><header>✧ YA Readers · ${done?'Your house':tie?'Tie-breaker':'Question '+(step+1)+' of 8'}<button type="button" aria-label="Close quiz">✕</button></header>
  <progress max="8" value="${Math.min(step+1,8)}"></progress>
  <h2 id="house-title" tabindex="-1">${title}</h2>
- ${done?'<p>You belong to the house of '+traits[winner]+'.</p>':options.map(i=>`<label><input type="radio" name="choice" required value="${i}" ${answers[step]===i?'checked':''}>${tie?traits[i]:questions[step][i+1]}</label>`).join('')}
+ ${done?detail(winner,scores,top):options.map(i=>`<label><input type="radio" name="choice" required value="${i}" ${answers[step]===i?'checked':''}>${tie?traits[i]:questions[step][i+1]}</label>`).join('')}
  <footer>${step&&!done?'<button type="button" class="prev">← Back</button>':''}<button class="go">${done?'Retake quiz':step>=7?'Reveal my house':'Next →'}</button></footer></form>`;
  box.querySelector('header button').onclick=()=>box.close();
  const back=box.querySelector('.prev');
