@@ -1,0 +1,25 @@
+name: Daily YA Readers book check
+on:
+  schedule:
+    - cron: '0 10 * * *'
+      timezone: America/Los_Angeles
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: book-of-the-month
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the club announcement
+        run: node .github/book.mjs
+      - name: Publish only changed picks
+        run: |
+          if git diff --quiet -- index.html; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh YA Readers book feature' -- index.html
+          git push origin HEAD:main
+          node .github/book.mjs verify
