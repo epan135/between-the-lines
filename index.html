@@ -1009,6 +1009,16 @@ document.body.insertAdjacentHTML('beforeend',`<style>
 #house-quiz .houses,#house-quiz .return{font-weight:bold;text-decoration:underline;text-underline-offset:4px}
 </style>`);
 document.body.append(box);
+function moodArt(i){
+ const [bg,accent,scene]=[
+ ['#ffedd6','#e68765',`<path d="M78 41C112 28 104 69 79 63" fill="none" stroke-width="6"/><path d="M29 37H85Q85 75 65 75H49Q29 75 29 37Z" fill="#ee9977"/><ellipse cx="57" cy="37" rx="28" ry="7" fill="#ffefd9"/><ellipse cx="57" cy="39" rx="22" ry="4" fill="#996149" stroke="none"/><path d="M48 27Q40 21 48 14M62 27Q70 21 62 13" fill="none"/><path d="M56 66Q39 54 50 51Q54 50 56 55Q61 47 66 53Q69 57 56 66" fill="#fff6df" stroke="none"/>`],
+ ['#d9f2ed','#56acaa',`<path d="M26 34L81 21 95 74 39 83Z" fill="#fff8df"/><path d="M44 69L72 62M46 75L61 71" fill="none"/><path d="M65 54L91 76" stroke-width="11"/><path d="M65 54L91 76" stroke="#dc9266" stroke-width="6"/><circle cx="51" cy="42" r="23" fill="#ffc861"/><circle cx="51" cy="42" r="17" fill="#cdf2f4"/><path d="M40 41Q41 33 49 32" stroke="white" stroke-width="4" fill="none"/><path d="M53 51L54 46Q61 42 56 38Q52 35 49 40" fill="none"/><circle cx="52" cy="55" r="1"/>`],
+ ['#ebe4ff','#9483cc',`<path d="M17 28Q38 19 60 30Q80 19 102 28V77Q80 69 60 80Q38 69 17 77Z" fill="#ad96dc"/><path d="M21 22Q41 15 60 26Q80 15 98 22V71Q79 64 60 75Q42 64 21 71Z" fill="#fffaf0"/><path d="M60 26V74M29 34L51 36M29 44L51 46M29 54L43 55" fill="none"/><path d="M66 65L85 19 94 23 73 68 65 73Z" fill="#eb9cad"/><path d="M66 65L73 68" />`],
+ ['#ffe3ec','#e57793',`<path d="M19 40L60 12 101 40V78H19Z" fill="#f499aa"/><rect x="31" y="25" width="58" height="45" rx="3" fill="#fff9ea"/><path d="M19 40L60 63 101 40V78H19Z" fill="#ffbac8"/><path d="M19 78L60 53 101 78" fill="#ffd4dd"/><path d="M60 53C32 36 53 24 60 37C68 24 87 37 60 53" fill="#e9547c"/>`],
+ ['#d9ecfb','#508b81',`<circle cx="81" cy="28" r="14" fill="#ffbd65"/><path d="M9 73L48 17 68 49 82 32 112 73Z" fill="#78b7ab"/><path d="M31 42L48 17 63 41 51 36 45 43 40 37Z" fill="#fffdf1"/><path d="M10 74Q35 54 67 66T111 74" fill="#a8cc87"/><path d="M45 81Q80 71 59 62" stroke="#fff5cc" stroke-width="5" fill="none"/><path d="M21 76V65M10 66L21 42 32 66Z" fill="#438475"/>`]
+ ][i];
+ return `<svg aria-hidden="true" viewBox="0 0 120 96" width="130" height="104"><rect width="120" height="96" rx="22" fill="${bg}"/><ellipse cx="60" cy="79" rx="43" ry="5" fill="${accent}" opacity=".23"/><g stroke="#553f50" fill="#553f50" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${scene}</g><path fill="${accent}" d="M17 11l2 7 6 2-6 2-2 7-2-7-6-2 6-2ZM102 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></svg>`;
+}
 function moods(){
  const keys=['cozy','curious','reflective','romantic','adventurous'];
  const info=[
@@ -1021,7 +1031,7 @@ function moods(){
  quiz.addEventListener('moodresult',({detail:{winner,scores,moodNames,descriptions,total}})=>{
  const card=k=>{
  const i=keys.indexOf(k),[emoji,role,text,books,prompt,challenge,picks]=info[i];
- return `<section class="portrait">${artwork([1,0,2,4,3][i])}<strong>${role}</strong><p>${descriptions[k]}</p><p>${text}</p>
+ return `<section class="portrait">${moodArt(i)}<strong>${role}</strong><p>${descriptions[k]}</p><p>${text}</p>
  <h3>On your bookshelf</h3><p>${books}</p><h3>At book club</h3><p>${prompt}</p>
  ${shelf(i,picks,moodNames[k])}<aside><h3>✧ Your reading challenge</h3>${challenge}</aside>
  <p><a class="text-link" href="?page=${k}">Explore ${moodNames[k]} reads →</a></p></section>`;
