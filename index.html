@@ -959,7 +959,10 @@ document.body.insertAdjacentHTML('beforeend',`<style>
 #house-quiz input,#house-quiz progress{accent-color:var(--berry)}
 #house-quiz progress{width:100%;height:8px}
 #house-quiz button.go{background:var(--berry);color:white;border-radius:30px;padding:12px 18px;margin-left:auto}
-#house-quiz footer{margin-top:16px}
+#house-quiz footer{margin-top:16px;flex-wrap:wrap;gap:6px}
+#house-quiz details{border:1px solid #dfbdd7;background:#fffefa;border-radius:14px;padding:0 16px;margin:10px 0}
+#house-quiz summary{cursor:pointer;color:var(--berry);font:700 1.25rem var(--display);padding:16px 0}
+#house-quiz .houses,#house-quiz .return{font-weight:bold;text-decoration:underline;text-underline-offset:4px}
 </style>`);
 document.body.append(box);
 link.href='#house-quiz';
@@ -980,8 +983,18 @@ function render(winner){
  <progress max="8" value="${Math.min(step+1,8)}"></progress>
  <h2 id="house-title" tabindex="-1">${title}</h2>
  ${done?detail(winner,scores,top):options.map(i=>`<label><input type="radio" name="choice" required value="${i}" ${answers[step]===i?'checked':''}>${tie?traits[i]:questions[step][i+1]}</label>`).join('')}
- <footer>${step&&!done?'<button type="button" class="prev">← Back</button>':''}<button class="go">${done?'Retake quiz':step>=7?'Reveal my house':'Next →'}</button></footer></form>`;
+ <footer>${done?'<button type="button" class="houses">View all houses</button>':''}${step&&!done?'<button type="button" class="prev">← Back</button>':''}<button class="go">${done?'Retake quiz':step>=7?'Reveal my house':'Next →'}</button></footer></form>`;
  box.querySelector('header button').onclick=()=>box.close();
+ if(done)box.querySelector('.houses').onclick=()=>{
+   const pos=box.scrollTop;
+   box.querySelector('form').innerHTML=`<header>✧ YA Readers<button type="button" aria-label="Close quiz">✕</button></header>
+   <h2 id="house-title" tabindex="-1">All five houses</h2>
+   <button type="button" class="return">← Back to my result</button>
+   ${names.map((name,i)=>`<details><summary>${name}${i===winner?' · Your house':''}</summary>${detail(i,scores,top).replace(/<small>.*?<\/small>/,'')}</details>`).join('')}`;
+   box.querySelector('header button').onclick=()=>box.close();
+   box.querySelector('.return').onclick=()=>{render(winner);box.scrollTop=pos;box.querySelector('.houses').focus()};
+   box.querySelector('h2').focus();box.scrollTop=0;
+ };
  const back=box.querySelector('.prev');
  if(back)back.onclick=()=>{step--;render()};
  box.querySelector('form').onsubmit=e=>{
