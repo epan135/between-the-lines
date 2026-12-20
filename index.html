@@ -1261,8 +1261,10 @@ function artwork(i){
  ];
  return '<svg aria-hidden="true" viewBox="0 0 120 96" width="110" height="88"><defs><radialGradient id="sky'+i+'"><stop stop-color="'+['#eb9aca','#a56891','#91a4db','#eb705a','#e49668'][i]+'"/><stop offset="1" stop-color="#302348"/></radialGradient>'+(i===0?'<linearGradient id="mist"><stop stop-color="#86dfea"/><stop offset="1" stop-color="#fe9ec7"/></linearGradient>':'')+'</defs><rect width="120" height="96" rx="22" fill="url(#sky'+i+')"/>'+Array.from({length:42},(_,j)=>'<circle cx="'+(9+j*37%103)+'" cy="'+(9+j*j*17%79)+'" r="'+(j%3+1)*.35+'" fill="white"/>').join('')+motifs[i]+'</svg>';
 }
-function shelf(i,picks=library[i],label=names[i]){
- return '<h3>📚 Three reads for '+label+'</h3><div class="house-books">'+picks.map(([title,author,isbn])=>`<a href="https://openlibrary.org/isbn/${isbn}" target="_blank" rel="noopener noreferrer"><img src="https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><b>${title}</b><span>${author}</span></a>`).join('')+'</div>';
+function shelf(i,picks=library[i],label=names[i],mood=false){
+ const goodreads={'9781442426702':15749186,'9781534467620':55710822,'9781338617436':40495957,'9781524714680':32571395,'9781984896360':40916679,'9781368052405':52439531,'9780062662804':33294200,'9780525421030':4374400,'9780316341684':28449207,'9781250268396':55987278,'9781627792127':23437156,'9780062024022':13335037,'9780385737944':6186357};
+ const destination=isbn=>!mood?'https://openlibrary.org/isbn/'+isbn:goodreads[isbn]?'https://www.goodreads.com/book/show/'+goodreads[isbn]:'https://www.goodreads.com/search?q='+isbn;
+ return '<h3>📚 Three reads for '+label+'</h3><div class="house-books">'+picks.map(([title,author,isbn])=>`<a href="${destination(isbn)}" target="_blank" rel="noopener noreferrer"><img src="https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><b>${title}</b><span>${author}</span></a>`).join('')+'</div>';
 }
 function detail(winner,scores,top){
  const [role,portrait,books,club,challenge]=profiles[winner];
@@ -1334,7 +1336,7 @@ function moods(){
  const i=keys.indexOf(k),[emoji,role,text,books,prompt,challenge,picks]=info[i];
  return `<section class="portrait">${moodArt(i)}<strong>${role}</strong><p>${descriptions[k]}</p><p>${text}</p>
  <h3>On your bookshelf</h3><p>${books}</p><h3>At book club</h3><p>${prompt}</p>
- ${shelf(i,picks,moodNames[k])}<aside><h3>✧ Your reading challenge</h3>${challenge}</aside>
+ ${shelf(i,picks,moodNames[k],true)}<aside><h3>✧ Your reading challenge</h3>${challenge}</aside>
  <p><a class="text-link" href="?page=${k}">Explore ${moodNames[k]} reads →</a></p></section>`;
  };
  function show(all=false){
