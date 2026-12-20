@@ -794,6 +794,55 @@ if (key !== "between-the-lines") {
   }
 
   const featuredBooks = {"5907":{"rank":121,"id":"5907","path":"/book/show/5907.The_Hobbit_or_There_and_Back_Again","title":"The Hobbit, or There and Back Again","author":"J.R.R. Tolkien","cover":"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1546071216i/5907._SX400_.jpg","genre":"Fantasy","genreEstimated":false,"audience":"Young Adult","audienceEstimated":true,"summary":"Bilbo Baggins joins a band of dwarves on a quest to reclaim their mountain home from the dragon Smaug."},"11588":{"rank":117,"id":"11588","path":"/book/show/11588.The_Shining","title":"The Shining","author":"Stephen  King","cover":"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1353277730i/11588._SX400_.jpg","genre":"Horror","genreEstimated":false,"audience":"Adult","audienceEstimated":true,"summary":"A family spends the winter caring for an isolated hotel, where supernatural forces begin to prey on them."},"24178":{"rank":38,"id":"24178","path":"/book/show/24178.Charlotte_s_Web","title":"Charlotte’s Web","author":"E.B. White","cover":"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1628267712i/24178._SX400_.jpg","genre":"Children’s fiction","genreEstimated":false,"audience":"Children","audienceEstimated":true,"summary":"A spider named Charlotte hatches a plan to save Wilbur the pig."},"77203":{"rank":57,"id":"77203","path":"/book/show/77203.The_Kite_Runner","title":"The Kite Runner","author":"Khaled Hosseini","cover":"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1579036753i/77203._SX400_.jpg","genre":"Contemporary fiction","genreEstimated":false,"audience":"Adult","audienceEstimated":true,"summary":"A man returns to Afghanistan to confront a childhood betrayal and try to help the son of his former friend."},"853510":{"rank":218,"id":"853510","path":"/book/show/853510.Murder_on_the_Orient_Express","title":"Murder on the Orient Express","author":"Agatha Christie","cover":"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1733926500i/853510._SX400_.jpg","genre":"Mystery","genreEstimated":false,"audience":"Adult","audienceEstimated":true,"summary":"When a passenger is murdered aboard a snowbound train, Hercule Poirot must work out which of the other travelers had a motive."},"2767052":{"rank":1,"id":"2767052","path":"/book/show/2767052-the-hunger-games","title":"The Hunger Games","author":"Suzanne Collins","cover":"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1586722975i/2767052._SX300_.jpg","genre":"Young adult dystopian","audience":"Young Adult","summary":"Katniss volunteers for a televised fight to the death to save her sister and becomes a symbol of defiance.","genreEstimated":false},"18007564":{"rank":375,"id":"18007564","path":"/book/show/18007564-the-martian","title":"The Martian","author":"Andy Weir","cover":"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1413706054i/18007564._SX400_.jpg","genre":"Science fiction","genreEstimated":false,"audience":"Adult","audienceEstimated":true,"summary":"After his crew leaves Mars believing he is dead, astronaut Mark Watney must improvise a way to survive and contact Earth."},"19288043":{"rank":93,"id":"19288043","path":"/book/show/19288043-gone-girl","title":"Gone Girl","author":"Gillian Flynn","cover":"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1554086139i/19288043._SX400_.jpg","genre":"Thriller","genreEstimated":false,"audience":"Adult","audienceEstimated":true,"summary":"When Amy Dunne disappears on her wedding anniversary, suspicion falls on her husband Nick and their marriage comes under public scrutiny."},"21853621":{"rank":492,"id":"21853621","path":"/book/show/21853621-the-nightingale","title":"The Nightingale","author":"Kristin Hannah","cover":"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1681839850i/21853621._SX400_.jpg","genre":"Historical fiction","genreEstimated":false,"audience":"Adult","audienceEstimated":true,"summary":"In occupied France during World War II, two sisters take different risks to protect the people they love and resist the Nazis."},"35133922":{"rank":717,"id":"35133922","path":"/book/show/35133922-educated","title":"Educated","author":"Tara Westover","cover":"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1774287363i/35133922._SX400_.jpg","genre":"Memoir","genreEstimated":false,"audience":"Adult","audienceEstimated":true,"summary":"Raised in a family that kept her out of school, Tara Westover teaches herself enough to enter college and begins to question the world she grew up in."},"56732449":{"rank":635,"id":"56732449","path":"/book/show/56732449-the-love-hypothesis","title":"The Love Hypothesis","author":"Ali Hazelwood","cover":"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1747519081i/56732449._SX400_.jpg","genre":"Romance","genreEstimated":false,"audience":"Adult","audienceEstimated":true,"summary":"A PhD student and a professor agree to fake a relationship, but keeping up the act complicates her plans when real feelings develop."}};
+  (function fillShelves(library){
+ const picks={
+ cozy:['thehouseintheceruleansea','aprayerforthecrownshy','fangirl',16,15,'charlottesweb','thelongwaytoasmallangryplanet'],
+ curious:[853510,14,12,'thethursdaymurderclub'],
+ reflective:[35133922,77203,6,8,'thegiver','apsalmforthewildbuilt'],
+ romantic:[15,1,16,56732449,8,0,5,2,'tomorrowandtomorrowandtomorrow',9,10,4],
+ adventurous:[5907,9,18007564,11,10,3,'allsystemsred','thelongwaytoasmallangryplanet',0,5,2]
+ };
+ const grid=document.querySelector('main .grid');
+ const mood=new URLSearchParams(location.search).get('page');
+ if(!grid||!Object.hasOwn(picks,mood))return;
+ const extra={
+ 0:['Fantasy','Scarlett enters a magical competition where finding her missing sister is part of the game.'],
+ 1:['Fantasy romance','Evangeline makes a bargain with the Prince of Hearts to stop a wedding.'],
+ 2:['Fantasy','A librarian follows his dreams to a lost city where a blue-skinned girl enters his sleep.'],
+ 3:['Dystopian','A young prodigy hunts a fugitive who may know the truth about her brother’s death.'],
+ 4:['Dystopian romance','A girl from a struggling district competes for a prince’s heart.'],
+ 5:['Fantasy','Jude wants power in a dangerous faerie court where being human makes her a target.'],
+ 6:['Novel in verse','Xiomara finds a way to speak up through a school poetry club.'],
+ 8:['Contemporary','After a car crash, Mia revisits the memories that shaped her love of music and family.'],
+ 9:['Fantasy','Six outcasts attempt an impossible prison break with a fortune on the line.'],
+ 10:['Dystopian','Tris chooses a new faction and discovers a secret that puts her life at risk.'],
+ 11:['Science fiction','Thomas wakes up among strangers trapped inside a shifting maze.'],
+ 12:['Mystery','Five students walk into detention. Four leave alive, each with a secret to protect.'],
+ 14:['Mystery','Avery inherits a billionaire’s fortune and a mansion full of puzzles.'],
+ 15:['Romance','Liz recruits her irritating neighbor to help her win over her childhood crush.'],
+ 16:['Graphic novel','Charlie and Nick become friends at school and slowly discover something more.']
+ };
+ const template=document.createElement('template');
+ template.innerHTML=pages['browse-books'].content;
+ for(const id of picks[mood]){
+ let b=featuredBooks[id];
+ if(typeof id==='string'){
+ const card=[...template.content.querySelectorAll('article.card')].find(c=>titleKey(c.querySelector('h3').textContent)===id);
+ card.dataset.mood=mood;grid.append(card);continue;
+ }
+ if(!b){
+ const [title,author,isbn]=library[id];
+ const [genre,summary]=extra[id];
+ b={title,author,genre,summary,audience:'Young Adult',cover:'https://covers.openlibrary.org/b/isbn/'+isbn+'-M.jpg'};
+ metadata.catalog[titleKey(title)]=b;
+ }
+ const card=document.createElement('article');
+ card.className='card';card.dataset.mood=mood;
+ if(b.id)card.dataset.featuredId=b.id;
+ card.innerHTML=`<img class="book-cover" src="${b.cover}" alt="Cover of ${b.title}" width="160" height="240" decoding="async"><p class="book-labels"><span>Genre: ${b.genre}</span><span>Audience: ${b.audience}</span></p><h3>${b.title}</h3><small>${b.author}</small><p>${b.summary}</p>`;
+ grid.append(card);
+ }
+})([["Caraval","Stephanie Garber","9781250095251"],["Once Upon a Broken Heart","Stephanie Garber","9781250268396"],["Strange the Dreamer","Laini Taylor","9780316341684"],["Legend","Marie Lu","9780399256752"],["The Selection","Kiera Cass","9780062059932"],["The Cruel Prince","Holly Black","9780316310277"],["The Poet X","Elizabeth Acevedo","9780062662804"],["To All the Boys I’ve Loved Before","Jenny Han","9781442426702"],["If I Stay","Gayle Forman","9780525421030"],["Six of Crows","Leigh Bardugo","9781627792127"],["Divergent","Veronica Roth","9780062024022"],["The Maze Runner","James Dashner","9780385737944"],["One of Us Is Lying","Karen M. McManus","9781524714680"],["A Good Girl’s Guide to Murder","Holly Jackson","9781984896360"],["The Inheritance Games","Jennifer Lynn Barnes","9781368052405"],["Better Than the Movies","Lynn Painter","9781534467620"],["Heartstopper, Vol. 1","Alice Oseman","9781338617436"]]);
   document.querySelectorAll('article.card, article.genre-card').forEach(card => {
     const title = card.querySelector('h3')?.textContent;
     const cover = card.querySelector('img')?.getAttribute('src');
