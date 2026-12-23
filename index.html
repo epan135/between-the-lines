@@ -548,7 +548,7 @@ article > .book-rating + small, article > .book-rating + .genre-author {
 .club-discussion:hover { border-color:var(--berry); }
 .club-discussion strong { color:var(--coral); font:700 20px/1.2 var(--display); }
 .club-discussion span { color:var(--muted); }
-</style></head><body><div id="portable-page" style="display:contents">
+</style><script>if(new URLSearchParams(location.search).get('page') && new URLSearchParams(location.search).get('page')!=='between-the-lines')document.documentElement.style.visibility='hidden'</script></head><body><div id="portable-page" style="display:contents">
 
 <div class="strip"><span>INDEPENDENT RECOMMENDATIONS FOR CURIOUS READERS</span><a href="?page=journal">YA READERS ♡ BOOK OF THE MONTH ↗</a></div>
 <header class="nav">
@@ -1121,10 +1121,37 @@ if (['browse-books','reflective','cozy','curious','romantic','adventurous'].incl
  for(const b of all)b.filterGenre=expand(b.title,b.genre);
  return c=>expand(c.querySelector('h3').textContent,c.querySelector('.book-labels span').textContent.slice(7));
 })();
- const base=cache.get('browse-books').map(c=>[c,c.querySelector('.book-labels span:last-child').textContent.slice(10).trim(),cardGenre(c)]);
- const catalogMatches=(age,genre)=>base.some(([c,a,g])=>age(a)&&genre(g))||all.some(b=>age(b.audience)&&genre(b.filterGenre));
- const ageOk=a=>!ages.size||[...ages].some(k=>groups[k].includes(a));
- const genreOk=g=>!types.size||[...types].some(k=>genres[k].test(g));
+
+ const coverage=new Map();
+ function enough(mood,age='',genre=''){
+   if(!coverage.has(mood)){
+     if(!cache.has(mood))cache.set(mood,window.buildMoodShelf(mood));
+     const counts=new Map();
+     function add(title,a,g){
+       const id=title.split(' (')[0].normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+       const labels=['',...Object.keys(groups).slice(1).filter(k=>groups[k].includes(a))];
+       for(const t of ['',...Object.keys(genres).filter(k=>genres[k].test(g))]){
+         for(const label of labels){
+           const key=label+'|'+t;
+           if(!counts.has(key))counts.set(key,new Set());
+           counts.get(key).add(id);
+         }
+       }
+     }
+     for(const b of all)if(mood==='browse-books'||moodTests[mood].test(b.filterGenre))add(b.title,b.audience,b.filterGenre);
+     for(const c of cache.get(mood))add(c.querySelector('h3').textContent,c.querySelector('.book-labels span:last-child').textContent.slice(10).trim().replace(' (estimated)',''),cardGenre(c));
+     coverage.set(mood,counts);
+   }
+   return (coverage.get(mood).get(age+'|'+genre)?.size||0)>=2;
+ }
+ function allowed(mood,aa=ages,tt=types){
+   return [...(aa.size?aa:[''])].every(a=>[...(tt.size?tt:[''])].every(t=>enough(mood,a,t)));
+ }
+ function showOption(el,show){
+   if(show)el.style.removeProperty('display');
+   else el.style.setProperty('display','none','important');
+   el.hidden=!show;
+ }
  const moodOk=b=>current==='browse-books'||moodTests[current].test(b.filterGenre);
  for(const link of links)link.addEventListener('click',event=>{
  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
@@ -1143,14 +1170,19 @@ if (['browse-books','reflective','cozy','curious','romantic','adventurous'].incl
  });
  const tabGroups=document.querySelectorAll('.age-tabs[aria-label]');
  function refresh(){
+ for(const a of ages)if(!enough(current,a))ages.delete(a);
+ for(const t of types)if(!allowed(current,ages,new Set([t])))types.delete(t);
+ for(const link of links){
+   const mood=new URL(link.href).searchParams.get('page')||'browse-books';
+   showOption(link,allowed(mood));
+ }
  syncFilters();
  controls.forEach(update=>update());
  clear.disabled=!ages.size&&!types.size;
  for(const [i,bar] of [...tabGroups].entries()){
  for(const button of [...bar.children].slice(1)){
  const name=button.textContent;
- const unavailable=button.getAttribute('aria-pressed')!=='true'&&!(i===0?catalogMatches(a=>groups[name].includes(a),genreOk):catalogMatches(ageOk,g=>genres[name].test(g)));
- button.title=unavailable?'No exact match. See related books for this audience.':'';
+ showOption(button,i===0?allowed(current,new Set([name]),types):allowed(current,ages,new Set([name])));
  }
  }
  if(shelf.firstElementChild!==cards[0][0])shelf.replaceChildren(...cache.get(current));
@@ -1166,28 +1198,13 @@ if (['browse-books','reflective','cozy','curious','romantic','adventurous'].incl
  }
  const filtered=all.filter(b=>match(b.audience,b.filterGenre));
  books=filtered.filter(moodOk);
- let note='';
- if(!n&&!books.length){
- books=filtered;
- note='No match in this mood. Showing your filters across all moods.';
- const alternatives=base.filter(([c,a,g])=>match(a,g)).map(([c])=>c);
- if(alternatives.length){
- for(const c of alternatives)c.hidden=false;
- shelf.replaceChildren(...alternatives);shelf.hidden=false;
- }
- if(!books.length&&!alternatives.length){
- books=all.filter(b=>ageOk(b.audience)&&moodOk(b));if(!books.length)books=all.filter(b=>ageOk(b.audience));
- const related=cards.filter(([c,a])=>ageOk(a));if(related.length){for(const [c] of related)c.hidden=false;shelf.hidden=false;}
- note='No exact match. Other genres for this audience are shown below.';
- }
- }
  ranked.hidden=!books.length;
  jump.style.visibility=books.length?'visible':'hidden';
  if(!document.querySelector('#ranking-context')){
  const h=element('h2','','age-title');h.id='ranking-context';ranked.prepend(h);
  }
  document.querySelector('#ranking-context').textContent='Goodreads ranking';
- count.textContent=note|| (n+' on this shelf · '+books.length.toLocaleString()+' ranked books');
+ count.textContent=(n+' on this shelf · '+books.length.toLocaleString()+' ranked books');
 
  observer?.disconnect();loaded=0;grid.replaceChildren();
  status.textContent='No ranked books for these filters.';
@@ -1236,7 +1253,7 @@ if (quiz) {
   });
   quiz.addEventListener('reset', () => result.replaceChildren());
 }
-</script><script>
+</script><script>document.documentElement.style.removeProperty("visibility")</script><script>
 (() => {
 const link=document.querySelector('a[href*="24750736-house-quiz"]');
 if(!link&&!quiz)return;
